@@ -15,12 +15,17 @@ python3 -m http.server
 Then navigate to http://localhost:8000.
 
 ## Editing Styles
-Tailwind is only needed when you add or change utility classes. Rebuild with (pin v3, the config uses v3 syntax):
+Tailwind is only needed when you add or change utility classes. Install dev dependencies once (`npm install`), then rebuild with:
 ```bash
-npx tailwindcss@3 -i src/input.css -o css/style.css --minify
+npm run build
+```
+Or watch for changes while editing:
+```bash
+npm run dev
 ```
 * `css/style.css` is generated. Do not edit it by hand, the next build overwrites it.
 * All custom (non-utility) CSS lives in `src/input.css`: FAQ accordion, floating contact button, notice banner, certificates, focus ring.
+* Shared interactivity (email copy, Formspree submission, mobile floating button) lives in `js/main.js`.
 * Colours live in `tailwind.config.js`. `accent` is `#7c3aed`, which gives 5.7:1 contrast with white text (WCAG AA).
 
 ## Assets

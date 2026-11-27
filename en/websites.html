@@ -76,7 +76,7 @@
 
             <div class="bg-btnDark border-4 border-textMain p-4 sm:p-8 shadow-[4px_4px_0px_0px_#111827] sm:shadow-[8px_8px_0px_0px_#111827] flex flex-col lg:flex-row gap-6 sm:gap-8">
                 <div class="w-full lg:w-1/2 border-4 border-textMain overflow-hidden shadow-[4px_4px_0px_0px_#111827] bg-[#e5e7eb] flex items-center justify-center min-h-[200px] sm:min-h-[340px]">
-                    <img id="demo-img" src="../img/en/flowershop.webp" alt="Screenshot of the project: Green Corner Florist" width="3840" height="2160" decoding="async" class="w-full h-full object-cover">
+                    <img id="demo-img" src="../img/en/flowershop.webp" alt="Screenshot of the project: Green Corner Florist" width="1920" height="1080" decoding="async" class="w-full h-full object-cover">
                 </div>
 
                 <div class="w-full lg:w-1/2 flex flex-col justify-center text-left">
@@ -121,7 +121,7 @@
                 </details>
                 <details class="faq-item">
                     <summary>Who changes the content after launch?</summary>
-                    <p class="text-textMuted text-base sm:text-lg leading-relaxed">Later content changes, such as opening hours, I make on request.</p>
+                    <p class="text-textMuted text-base sm:text-lg leading-relaxed">I make later content changes, such as updating opening hours, on request.</p>
                 </details>
                 <details class="faq-item">
                     <summary>Will the site work on a phone?</summary>
@@ -192,7 +192,7 @@
     </main>
 
     <footer class="w-full py-8 text-center border-t-4 border-textMain bg-textMain text-background mt-auto">
-        <p class="font-bold text-sm sm:text-base">© 2026 Jan Tokarzewski<a href="/en/cat" class="lg:hover:text-accent active:text-accent transition-none">.</a></p>
+        <p class="font-bold text-sm sm:text-base">© 2026 Jan Tokarzewski<a href="/en/cat" aria-label="Cat" class="lg:hover:text-accent active:text-accent transition-none">.</a></p>
         <a href="/en/privacy-policy" class="text-xs sm:text-sm underline hover:opacity-80 transition-opacity">Privacy policy</a>
     </footer>
 
@@ -257,90 +257,8 @@
             currentIndex = (currentIndex - 1 + projects.length) % projects.length;
             updateSlide();
         }
-
-        function copyEmail() {
-            const contactEmail = "dev@jantokarzewski.pl";
-
-            if (navigator.clipboard && window.isSecureContext) {
-                navigator.clipboard.writeText(contactEmail).then(() => {
-                    const textSpan = document.getElementById('email-grid-text');
-                    const originalText = textSpan.textContent;
-                    textSpan.textContent = "Copied!";
-                    setTimeout(() => { textSpan.textContent = originalText; }, 2000);
-                }).catch(() => {
-                    window.location.href = `mailto:${contactEmail}`;
-                });
-            } else {
-                window.location.href = `mailto:${contactEmail}`;
-            }
-        }
-
-        const contactForm = document.getElementById('contact-form');
-        const submitBtn = document.getElementById('submit-btn');
-        const defaultBtnText = submitBtn.textContent.trim();
-        let resetTimer = null;
-
-        contactForm.addEventListener('submit', async function(e) {
-            e.preventDefault();
-
-            if (resetTimer) clearTimeout(resetTimer);
-            submitBtn.disabled = true;
-            submitBtn.textContent = "Sending...";
-
-            const formData = new FormData(contactForm);
-
-            try {
-                const response = await fetch(contactForm.action, {
-                    method: contactForm.method,
-                    body: formData,
-                    headers: {
-                        'Accept': 'application/json'
-                    }
-                });
-
-                if (response.ok) {
-                    submitBtn.textContent = "Message Sent!";
-                    submitBtn.classList.remove('bg-accent', 'lg:hover:bg-textMain', 'lg:hover:text-white', 'active:bg-textMain', 'active:text-white');
-                    submitBtn.classList.add('bg-textMain', 'text-white', 'pointer-events-none');
-                    contactForm.reset();
-                } else {
-                    submitBtn.disabled = false;
-                    submitBtn.textContent = "Error. Try again.";
-                    resetTimer = setTimeout(() => { submitBtn.textContent = defaultBtnText; }, 3000);
-                }
-            } catch (error) {
-                submitBtn.disabled = false;
-                submitBtn.textContent = "Error. Try again.";
-                resetTimer = setTimeout(() => { submitBtn.textContent = defaultBtnText; }, 3000);
-            }
-        });
     </script>
     <a href="#contact" id="fab" class="fab">Get in touch</a>
-    <script>
-        (function () {
-            var b = document.getElementById('fab');
-            if (!b) return;
-            var far = false, seen = [];
-            function upd() { b.classList.toggle('is-hidden', !far || seen.length > 0); }
-            window.addEventListener('scroll', function () { far = window.scrollY > 400; upd(); }, { passive: true });
-            if ('IntersectionObserver' in window) {
-                var io = new IntersectionObserver(function (es) {
-                    es.forEach(function (e) {
-                        var i = seen.indexOf(e.target);
-                        if (e.isIntersecting && i < 0) seen.push(e.target);
-                        if (!e.isIntersecting && i >= 0) seen.splice(i, 1);
-                    });
-                    upd();
-                });
-                var c = document.getElementById('contact'), f = document.querySelector('footer');
-                if (c) io.observe(c);
-                if (f) io.observe(f);
-            }
-            upd();
-        })();
-    </script>
+    <script src="../js/main.js" defer></script>
 </body>
-</html> 
- 
- 
- 
+</html>

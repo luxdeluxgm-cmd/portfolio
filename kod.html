@@ -204,97 +204,11 @@
     </main>
 
     <footer class="w-full py-8 text-center border-t-4 border-textMain bg-textMain text-background mt-auto">
-        <p class="font-bold text-sm sm:text-base">© 2026 Jan Tokarzewski<a href="/kot" class="lg:hover:text-accent active:text-accent transition-none">.</a></p>
+        <p class="font-bold text-sm sm:text-base">© 2026 Jan Tokarzewski<a href="/kot" aria-label="Kot" class="lg:hover:text-accent active:text-accent transition-none">.</a></p>
         <a href="/polityka-prywatnosci" class="text-xs sm:text-sm underline hover:opacity-80 transition-opacity">Polityka prywatności</a>
     </footer>
 
-    <script>
-        function copyEmail() {
-            const contactEmail = "dev@jantokarzewski.pl";
-
-            if (navigator.clipboard && window.isSecureContext) {
-                navigator.clipboard.writeText(contactEmail).then(() => {
-                    const textSpan = document.getElementById('email-grid-text');
-                    const originalText = textSpan.textContent;
-                    textSpan.textContent = "Skopiowano!";
-                    setTimeout(() => { textSpan.textContent = originalText; }, 2000);
-                }).catch(() => {
-                    window.location.href = `mailto:${contactEmail}`;
-                });
-            } else {
-                window.location.href = `mailto:${contactEmail}`;
-            }
-        }
-
-        const contactForm = document.getElementById('contact-form');
-        const submitBtn = document.getElementById('submit-btn');
-        const defaultBtnText = submitBtn.textContent.trim();
-        let resetTimer = null;
-
-        contactForm.addEventListener('submit', async function(e) {
-            e.preventDefault();
-
-            if (resetTimer) clearTimeout(resetTimer);
-            submitBtn.disabled = true;
-            submitBtn.textContent = "Wysyłanie...";
-
-            const formData = new FormData(contactForm);
-
-            try {
-                const response = await fetch(contactForm.action, {
-                    method: contactForm.method,
-                    body: formData,
-                    headers: {
-                        'Accept': 'application/json'
-                    }
-                });
-
-                if (response.ok) {
-                    submitBtn.textContent = "Wiadomość wysłana!";
-                    submitBtn.classList.remove('bg-accent', 'lg:hover:bg-textMain', 'lg:hover:text-white', 'active:bg-textMain', 'active:text-white');
-                    submitBtn.classList.add('bg-textMain', 'text-white', 'pointer-events-none');
-                    contactForm.reset();
-                } else {
-                    submitBtn.disabled = false;
-                    submitBtn.textContent = "Błąd. Spróbuj ponownie.";
-                    resetTimer = setTimeout(() => { submitBtn.textContent = defaultBtnText; }, 3000);
-                }
-            } catch (error) {
-                submitBtn.disabled = false;
-                submitBtn.textContent = "Błąd. Spróbuj ponownie.";
-                resetTimer = setTimeout(() => { submitBtn.textContent = defaultBtnText; }, 3000);
-            }
-        });
-    </script>
     <a href="#contact" id="fab" class="fab">Napisz do mnie</a>
-    <script>
-        (function () {
-            var b = document.getElementById('fab');
-            if (!b) return;
-            var far = false, seen = [];
-            function upd() { b.classList.toggle('is-hidden', !far || seen.length > 0); }
-            window.addEventListener('scroll', function () { far = window.scrollY > 400; upd(); }, { passive: true });
-            if ('IntersectionObserver' in window) {
-                var io = new IntersectionObserver(function (es) {
-                    es.forEach(function (e) {
-                        var i = seen.indexOf(e.target);
-                        if (e.isIntersecting && i < 0) seen.push(e.target);
-                        if (!e.isIntersecting && i >= 0) seen.splice(i, 1);
-                    });
-                    upd();
-                });
-                var c = document.getElementById('contact'), f = document.querySelector('footer');
-                if (c) io.observe(c);
-                if (f) io.observe(f);
-            }
-            upd();
-        })();
-    </script>
+    <script src="js/main.js" defer></script>
 </body>
 </html>
- 
- 
- 
- 
- 
- 

@@ -1,7 +1,7 @@
 /** @type {import('tailwindcss').Config} */
 module.exports = {
   // Tailwind przeszukuje te pliki i generuje CSS tylko dla klas, których naprawdę używasz.
-  content: ['./*.html', './en/*.html'],
+  content: ['./*.html', './en/*.html', './js/*.js'],
   theme: {
       extend: {
           colors: {
